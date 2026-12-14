@@ -244,6 +244,10 @@ class CommunityThemeStyleSchema(Schema):
 
     mainHeaderUseLogo = fields.Boolean(allow_none=True)
     mainHeaderUseGradient = fields.Boolean(allow_none=True)
+    mainHeaderBottomStyle = fields.Str(
+        validate=validate.OneOf(["masked", "gradient", "solidWhiteBorder"]),
+        allow_none=True,
+    )
 
     font = fields.Dict(allow_none=True)
 
